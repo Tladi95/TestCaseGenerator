@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle, XCircle, Clock, Camera, BarChart3, X } from "lucide-react";
+import { type TestRun } from "@shared/schema";
 
 interface ResultsModalProps {
   open: boolean;
@@ -11,7 +12,7 @@ interface ResultsModalProps {
 }
 
 export default function ResultsModal({ open, onClose }: ResultsModalProps) {
-  const { data: testRuns = [] } = useQuery({
+  const { data: testRuns = [] } = useQuery<TestRun[]>({
     queryKey: ["/api/test-runs"],
     enabled: open,
   });

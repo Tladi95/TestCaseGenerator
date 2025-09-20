@@ -8,17 +8,18 @@ import JsonViewer from "@/components/json-viewer";
 import TestRunner from "@/components/test-runner";
 import ResultsModal from "@/components/results-modal";
 import { Play, FileCode, BarChart3, Edit, Bot, Settings, HelpCircle, Plus, CheckCircle, XCircle, Clock } from "lucide-react";
+import { type Test, type TestRun } from "@shared/schema";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("builder");
   const [selectedTestId, setSelectedTestId] = useState<string | null>(null);
   const [showResultsModal, setShowResultsModal] = useState(false);
 
-  const { data: tests = [] } = useQuery({
+  const { data: tests = [] } = useQuery<Test[]>({
     queryKey: ["/api/tests"],
   });
 
-  const { data: testRuns = [] } = useQuery({
+  const { data: testRuns = [] } = useQuery<TestRun[]>({
     queryKey: ["/api/test-runs"],
   });
 

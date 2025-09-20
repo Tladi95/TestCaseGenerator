@@ -3,13 +3,14 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, Download, Play } from "lucide-react";
+import { type Test } from "@shared/schema";
 
 interface JsonViewerProps {
   selectedTestId: string | null;
 }
 
 export default function JsonViewer({ selectedTestId }: JsonViewerProps) {
-  const { data: test, isLoading } = useQuery({
+  const { data: test, isLoading } = useQuery<Test>({
     queryKey: ["/api/tests", selectedTestId],
     enabled: !!selectedTestId,
   });

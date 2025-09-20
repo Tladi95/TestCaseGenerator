@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { Play, Square, RefreshCw, CheckCircle, XCircle, Clock, Camera } from "lucide-react";
+import { type Test, type TestRun } from "@shared/schema";
 
 interface TestRunnerProps {
   selectedTestId: string | null;
@@ -16,12 +17,12 @@ export default function TestRunner({ selectedTestId }: TestRunnerProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: test, isLoading: isLoadingTest } = useQuery({
+  const { data: test, isLoading: isLoadingTest } = useQuery<Test>({
     queryKey: ["/api/tests", selectedTestId],
     enabled: !!selectedTestId,
   });
 
-  const { data: testRuns = [], isLoading: isLoadingRuns } = useQuery({
+  const { data: testRuns = [], isLoading: isLoadingRuns } = useQuery<TestRun[]>({
     queryKey: ["/api/tests", selectedTestId, "runs"],
     enabled: !!selectedTestId,
   });
@@ -147,7 +148,7 @@ export default function TestRunner({ selectedTestId }: TestRunnerProps) {
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
                 <span>{test.name}</span>
-                <Badge variant="outline">{test.steps.length} steps</Badge>
+                <Badge variant="outline">{Array.isArray(test.steps) ? test.steps.length : 0} steps</Badge>
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -160,7 +161,7 @@ export default function TestRunner({ selectedTestId }: TestRunnerProps) {
                 )}
                 <div className="text-sm">
                   <span className="text-muted-foreground">Created: </span>
-                  <span className="text-foreground">{new Date(test.createdAt).toLocaleString()}</span>
+                  <span className="text-foreground">{test.createdAt ? new Date(test.createdAt).toLocaleString() : 'Unknown'}</span>
                 </div>
               </div>
             </CardContent>
