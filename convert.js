@@ -232,7 +232,10 @@ class EnglishToDSLConverter {
   }
 }
 
-// CLI execution
+// Export the class for use as a module
+export { EnglishToDSLConverter };
+
+// CLI execution only when run directly
 async function main() {
   if (process.argv.length < 3) {
     console.log(chalk.yellow('📝 Usage: node convert.js "<instructions>" [output-file]'));
@@ -260,4 +263,7 @@ async function main() {
   }
 }
 
-main();
+// Only run main() if this file is executed directly
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main();
+}
