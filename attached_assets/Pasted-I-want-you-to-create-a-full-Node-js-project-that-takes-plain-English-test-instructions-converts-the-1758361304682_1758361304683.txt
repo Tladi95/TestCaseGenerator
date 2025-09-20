@@ -1,0 +1,143 @@
+I want you to create a full Node.js project that takes plain-English test instructions, converts them into a strict JSON DSL, and executes them with Playwright.
+
+📂 Project Structure
+/project-root
+  ├── package.json
+  ├── run_dsl.js
+  ├── convert.js
+  ├── /tests
+  │     └── login_test.json
+  ├── /screenshots   # created automatically on failures
+
+1. package.json
+
+Include scripts:
+
+{
+  "scripts": {
+    "convert": "node convert.js",
+    "run": "node run_dsl.js tests/login_test.json"
+  }
+}
+
+
+Dependencies: "playwright", "chalk".
+
+2. JSON DSL Schema
+
+Each test JSON must follow this format:
+
+{
+  "meta": {
+    "name": "string",
+    "baseUrl": "string"
+  },
+  "steps": [
+    {
+      "action": "goto" | "fill" | "click" | "assert",
+      "locator": { "type": "label" | "text" | "selector" | "url", "value": "string" },
+      "text": "string",
+      "assertion": {
+        "type": "url_equals" | "url_ends_with" | "url_not_equals" | "url_not_ends_with" |
+                 "text_present" | "text_not_present" |
+                 "element_visible" | "element_not_visible",
+        "value": "string"
+      }
+    }
+  ]
+}
+
+
+⚡ Strict Mode Rules:
+
+At least 1 literal assertion must exist.
+
+No regex allowed — only exact matches.
+
+3. run_dsl.js
+
+Loads JSON test file (passed as CLI arg).
+
+Uses Playwright (chromium).
+
+Supports actions: goto, fill, click.
+
+Supports assertions: URL, text presence, element visibility.
+
+Prints results with ✅/❌ using chalk.
+
+Takes screenshot on failures in /screenshots.
+
+4. convert.js
+
+CLI script that:
+
+Reads plain-English instructions.
+
+Maps them into JSON DSL.
+
+Saves to /tests/my_test.json.
+
+Examples:
+
+Go to https://demo-site.com/login → goto
+
+Fill Username with testuser → fill
+
+Click Login → click
+
+URL should end with /dashboard → assert (url_ends_with)
+
+Invalid credentials should be visible → assert (text_present)
+
+Password field should not be visible → assert (element_not_visible)
+
+5. Example Test File
+
+/tests/login_test.json
+
+{
+  "meta": {
+    "name": "login_test",
+    "baseUrl": "https://demo-site.com"
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "locator": { "type": "url", "value": "https://demo-site.com/login" }
+    },
+    {
+      "action": "fill",
+      "locator": { "type": "label", "value": "Username" },
+      "text": "testuser"
+    },
+    {
+      "action": "fill",
+      "locator": { "type": "label", "value": "Password" },
+      "text": "wrongpass"
+    },
+    {
+      "action": "click",
+      "locator": { "type": "text", "value": "Login" }
+    },
+    {
+      "action": "assert",
+      "assertion": {
+        "type": "text_present",
+        "value": "Invalid credentials"
+      }
+    }
+  ]
+}
+
+🎯 Deliverables
+
+Full package.json with Playwright + Chalk.
+
+run_dsl.js runner with browser actions + strict assertions.
+
+convert.js CLI converter (English → JSON).
+
+Example test login_test.json.
+
+Auto-create /screenshots on test failures.
