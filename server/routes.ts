@@ -91,7 +91,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Import the converter logic
-      const { EnglishToDSLConverter } = await import('../convert.js');
+      const { EnglishToDSLConverter } = await import('./convert.js');
       const converter = new EnglishToDSLConverter();
       const testDSL = converter.convert(instructions);
       

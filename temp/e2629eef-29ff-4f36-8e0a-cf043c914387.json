@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "name": "the-internet_herokuapp.com_test",
+    "baseUrl": "https://the-internet.herokuapp.com"
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "locator": {
+        "type": "url",
+        "value": "https://the-internet.herokuapp.com/login"
+      }
+    },
+    {
+      "action": "fill",
+      "locator": {
+        "type": "label",
+        "value": "Username"
+      },
+      "text": "tomsmith"
+    },
+    {
+      "action": "fill",
+      "locator": {
+        "type": "label",
+        "value": "Password"
+      },
+      "text": "SuperSecretPassword!"
+    },
+    {
+      "action": "click",
+      "locator": {
+        "type": "text",
+        "value": "Login"
+      }
+    },
+    {
+      "action": "assert",
+      "assertion": {
+        "type": "text_present",
+        "value": "You logged into a secure area"
+      }
+    },
+    {
+      "action": "assert",
+      "assertion": {
+        "type": "url_not_ends_with",
+        "value": "/dashboard"
+      }
+    }
+  ]
+}

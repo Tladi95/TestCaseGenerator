@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "name": "demo-site_com_test",
+    "baseUrl": "https://demo-site.com"
+  },
+  "steps": [
+    {
+      "action": "goto",
+      "locator": {
+        "type": "url",
+        "value": "https://demo-site.com/login"
+      }
+    },
+    {
+      "action": "fill",
+      "locator": {
+        "type": "label",
+        "value": "Username"
+      },
+      "text": "tomsmith"
+    },
+    {
+      "action": "fill",
+      "locator": {
+        "type": "label",
+        "value": "Password"
+      },
+      "text": "SuperSecretPassword!"
+    },
+    {
+      "action": "click",
+      "locator": {
+        "type": "text",
+        "value": "Login"
+      }
+    },
+    {
+      "action": "assert",
+      "assertion": {
+        "type": "text_present",
+        "value": "Invalid credentials"
+      }
+    },
+    {
+      "action": "assert",
+      "assertion": {
+        "type": "url_not_ends_with",
+        "value": "/dashboard"
+      }
+    }
+  ]
+}

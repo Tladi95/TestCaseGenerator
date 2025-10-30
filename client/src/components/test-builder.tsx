@@ -165,7 +165,7 @@ URL should not end with /dashboard`);
                 </Button>
               </div>
             </div>
-            <div className="h-full">
+            <div className="h-[500px]">
               <Textarea 
                 value={instructions}
                 onChange={(e) => setInstructions(e.target.value)}
